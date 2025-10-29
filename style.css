@@ -658,3 +658,143 @@ body {
     font-size: 0.9rem;
   }
 }
+
+
+
+ /* ===== header-grid ===== */
+    .header-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .grid-heading h2 {
+      font-family:  'Headline Gothic ATF'; 
+      font-size: 2.6rem;
+      line-height: 1.2;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-left: 4.7em;
+      margin-top: 40px;
+    }
+
+    .grid-heading span {
+      color: #c9292a;
+    }
+
+    .right {
+      font-family: 'Test Söhne';  
+      max-width: 480px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-right: 10em;
+      margin-top: 50px;
+    }
+
+    /* ===== GRID SYSTEM ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 300px 350px;
+      grid-template-rows: auto;
+      grid-gap: 15px 18px;
+      grid-template-areas:
+        "dui burglary whitecollar"
+        "domestic drug whitecollar";
+      justify-content: center;
+      align-items: start;
+    }
+
+    /* Grid area assignment (no position change) */
+    .grid .card:nth-child(1) { grid-area: dui; }
+    .grid .card:nth-child(2) { grid-area: burglary; }
+    .grid .card:nth-child(3) { grid-area: whitecollar; }
+    .grid .card:nth-child(4) { grid-area: domestic; }
+    .grid .card:nth-child(5) { grid-area: drug; }
+
+    /* ===== CARD BASE ===== */
+    .card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* ===== INDIVIDUAL SIZES ===== */
+    .grid .card:nth-child(1) { height: 350px; }  /* DUI (vertical) */
+    .grid .card:nth-child(2) { height: 240px; }  /* Burglary / Robbery (square) */
+    .grid .card:nth-child(3) { height: 565px; }  /* White Collar Crimes (tall center) */
+    .grid .card:nth-child(4) { height: 200px; }  /* Domestic Violence (rectangle) */
+    .grid .card:nth-child(5) {
+      height: 320px;             /* Drug Crimes (vertical) */
+      margin-top: -120px;         /* 👈 removes gap between Drug & White Collar */
+    }
+
+    /* ===== OVERLAY ===== */
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 18px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+          "dui burglary"
+          "whitecollar whitecollar"
+          "domestic drug";
+      }
+
+      .card {
+        width: 100% !important;
+        height: 300px !important;
+        margin-top: 0 !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header-grid {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .grid-heading h2 {
+        font-size: 2rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "dui"
+          "burglary"
+          "whitecollar"
+          "domestic"
+          "drug";
+      }
+
+      .card {
+        height: 240px !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+      }
+    }
