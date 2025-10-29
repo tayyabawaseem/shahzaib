@@ -1,0 +1,660 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Test Soehne';
+    src: url('font/Testsohne/TestSohne-Buch-BF663d89cd32e6a.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Headline Gothic ATF';
+    src: url('font/Atf/fonts/fonnts.com-Headline_Gothic_ATF.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'ITC Clearface Std';
+    src: url('font/Itc/ITC\ Clearface\ Std\ Regular.otf') format('opentype');
+    font-size: 550;
+    font-weight: bold;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+}
+
+.header .logo img {
+    width: 150px;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+}
+
+.call-section {
+    text-align: right;
+}
+
+.call-text {
+    font-size: 13px;
+    color: #000;
+    margin-bottom: 3px;
+    margin-right: 35px;
+}
+
+.call-btn {
+    color: #c0002c;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 95vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Video background */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Overlay for readability */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+}
+
+/* Main container */
+.hero-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px;
+    flex-wrap: wrap;
+}
+
+/* ===== SOCIAL SIDEBAR ===== */
+/* ===== SOCIAL SIDEBAR ===== */
+.social {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social img {
+    width: auto;
+    height: 430px;
+    /* Adjust main height */
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for a subtle touch */
+.social img:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .social {
+        left: 15px;
+    }
+
+    .social img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    .social {
+        position: absolute;
+        top: auto;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .social img {
+        height: 160px;
+    }
+}
+
+/* ===== TEXT CONTENT ===== */
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.subtitle {
+    color: #c0002c;
+    font-family: 'ITC Clearface Std';
+    font-size: 30px;
+    font-style: 550px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Headline Gothic ATF';
+    font-size: 100px;
+    font-style: normal;
+    font-weight: 400;
+    Line-height: 100px;
+    Letter-spacing: -1%;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #c0002c;
+
+}
+
+.description {
+    font-family: Test Söhne;
+    font-weight: 400;
+    font-style: Buch;
+    color: #444;
+    margin-bottom: 25px;
+    leading-trim: CAP_HEIGHT;
+    line-height: 142%;
+    letter-spacing: 0%;
+}
+
+.cta-btn {
+    background: #c0002c;
+    color: #fff;
+    padding: 15px 25px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ===== RIGHT SIDE IMAGES (Lawyer + Flag) ===== */
+.hero-images {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-images img.lawyer {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    right: -10em;
+    top: 6em;
+    z-index: 3;
+}
+
+.hero-images img.flag {
+    position: absolute;
+    right: -10em;
+    top: 16em;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    opacity: 0.95;
+}
+
+/* ===== LOGO STRIP SECTION ===== */
+.logo-strip {
+    background: #fff;
+    padding: 25px 0;
+    width: 100%;
+}
+
+/* ===== FLEX CONTAINER ===== */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    border: 1px solid #000000;
+}
+
+/* ===== EACH LOGO BOX ===== */
+.logo-box {
+    background: #fff;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.logo-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== LOGO IMAGES ===== */
+.logo-box img {
+    height: 40px;
+    width: auto;
+    filter: grayscale(100%);
+    transition: all 0.3s ease-in-out;
+}
+
+.logo-box:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .logo-box {
+        padding: 12px 20px;
+    }
+
+    .logo-box img {
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-box {
+        padding: 10px 15px;
+    }
+
+    .logo-box img {
+        height: 30px;
+    }
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .hero-images {
+        margin-top: 30px;
+    }
+
+    .hero-images img.flag {
+        display: none;
+    }
+
+    .social {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-content {
+        padding: 0 20px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .cta-btn {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+    .hero-images img.lawyer {
+        max-width: 320px;
+    }
+}
+
+
+.hero {
+    background: url(./assets/bg.png);
+
+}
+
+.hero-section {
+    display: flex;
+    align-items: stretch;
+    min-height: 600px;
+    background: #f5f2f3;
+    padding: 40px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.text-content {
+    flex: 1;
+    padding-right: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.main-heading {
+    font-size: 48px;
+    font-family: "Headline Gothic ATF";
+    letter-spacing: -1%;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 60px;
+    color: #000000;
+    line-height: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.main-heading span {
+    color: #b8143d;
+    font-size: 48px;
+    font-style: normal;
+    font-family: "Headline Gothic ATF";
+    letter-spacing: -1%;
+    font-weight: 400;
+    font-size: 60px;
+    line-height: 100%;
+}
+
+.highlight-box {
+
+    border-left: 4px solid #083460;
+    padding: 20px;
+    font-family: " ITC Clearface Std";
+    margin: 10px 0;
+    color: #083460;
+    font-weight: 550;
+    font-size: 30px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    
+}
+
+.description {
+    font-family: 'Test Söhne';
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.image-content {
+    flex: 1;
+    background-image: url('./assets/section.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.image-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(25, 118, 210, 0.1) 0%, rgba(211, 47, 47, 0.1) 100%);
+}
+
+
+/* ===============================
+   CRIMINAL DEFENSE SECTION
+================================= */
+
+.criminal-defense {
+  width: 100%;
+  background: #fff;
+  padding: 80px 8%;
+  box-sizing: border-box;
+}
+
+.defense-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 50px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* LEFT TEXT CONTENT */
+.text-content {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-content h2 {
+  font-family: "Headline Gothic ATF";
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 25px;
+}
+
+.text-content h2 span {
+  color: #b8143d;
+}
+
+.highlight-box {
+  border-left: 5px solid #083460;
+  padding: 15px 20px;
+  color: #083460;
+  font-family: "ITC Clearface Std";
+  font-weight: 550;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+.description {
+  font-family: 'Test Söhne';
+  font-weight: 400;
+  font-size: 1rem;
+  color: #222;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+/* RIGHT IMAGE CONTENT */
+.image-content {
+  position: relative;
+  flex: 1 1 480px;
+  max-width: 600px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.image-content img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+}
+
+.image-content:hover img {
+  transform: scale(1.05);
+}
+
+.blue-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 50%, rgba(8, 40, 120, 0.8) 50%);
+  mix-blend-mode: multiply;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: #fff;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.image-content:hover .arrow {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablets (up to 992px) */
+@media (max-width: 992px) {
+  .defense-wrapper {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    gap: 40px;
+  }
+
+  .text-content {
+    max-width: 100%;
+  }
+
+  .text-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .highlight-box {
+    font-size: 1.1rem;
+  }
+
+  .image-content {
+    width: 100%;
+    max-width: 550px;
+  }
+}
+
+/* Mobile (up to 600px) */
+@media (max-width: 600px) {
+  .criminal-defense {
+    padding: 60px 20px;
+  }
+
+  .text-content h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+
+  .highlight-box {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .arrow {
+    font-size: 2.2rem;
+  }
+}
+
+/* Small phones (up to 400px) */
+@media (max-width: 400px) {
+  .text-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .highlight-box {
+    font-size: 0.9rem;
+  }
+}
